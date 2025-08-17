@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Health Tracker</title>
+    <meta name="description" content="Track your daily health metrics and maintain a healthy lifestyle">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Personal Health Tracker</h1>
+                        <p>Stay healthy, stay happy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Today's Health Dashboard</h2>
+                <p id="current-date"></p>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card" data-color="blue">
+                    <div class="metric-header">
+                        <div class="metric-icon blue">
+                            <i class="fas fa-weight"></i>
+                        </div>
+                        <div class="trend-icon" id="weight-trend" style="display: none;">
+                            <i class="fas fa-trending-up"></i>
+                        </div>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Weight</h3>
+                        <div class="metric-value">
+                            <span id="weight-value">0</span>
+                            <span class="unit">lbs</span>
+                        </div>
+                    </div>
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <span>Progress</span>
+                            <span id="weight-progress">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill blue" id="weight-bar"></div>
+                        </div>
+                        <p class="target">Target: 150 lbs</p>
+                    </div>
+                </div>
+
+                <div class="metric-card" data-color="emerald">
+                    <div class="metric-header">
+                        <div class="metric-icon emerald">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <div class="trend-icon" id="exercise-trend" style="display: none;">
+                            <i class="fas fa-trending-up"></i>
+                        </div>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Exercise</h3>
+                        <div class="metric-value">
+                            <span id="exercise-value">0</span>
+                            <span class="unit">min</span>
+                        </div>
+                    </div>
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <span>Progress</span>
+                            <span id="exercise-progress">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill emerald" id="exercise-bar"></div>
+                        </div>
+                        <p class="target">Target: 30 min</p>
+                    </div>
+                </div>
+
+                <div class="metric-card" data-color="cyan">
+                    <div class="metric-header">
+                        <div class="metric-icon cyan">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="trend-icon" id="water-trend" style="display: none;">
+                            <i class="fas fa-trending-up"></i>
+                        </div>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Water Intake</h3>
+                        <div class="metric-value">
+                            <span id="water-value">0</span>
+                            <span class="unit">cups</span>
+                        </div>
+                    </div>
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <span>Progress</span>
+                            <span id="water-progress">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill cyan" id="water-bar"></div>
+                        </div>
+                        <p class="target">Target: 8 cups</p>
+                    </div>
+                </div>
+
+                <div class="metric-card" data-color="indigo">
+                    <div class="metric-header">
+                        <div class="metric-icon indigo">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                        <div class="trend-icon" id="sleep-trend" style="display: none;">
+                            <i class="fas fa-trending-up"></i>
+                        </div>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Sleep</h3>
+                        <div class="metric-value">
+                            <span id="sleep-value">0</span>
+                            <span class="unit">hrs</span>
+                        </div>
+                    </div>
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <span>Progress</span>
+                            <span id="sleep-progress">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill indigo" id="sleep-bar"></div>
+                        </div>
+                        <p class="target">Target: 8 hrs</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-add-section">
+                <div class="quick-add-header">
+                    <h3>Quick Update</h3>
+                    <button id="toggle-update" class="update-btn">
+                        <i class="fas fa-plus" id="plus-icon"></i>
+                        <span id="btn-text">Update Metrics</span>
+                    </button>
+                </div>
+                
+                <div id="update-form" class="update-form" style="display: none;">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="weight-input">Weight (lbs)</label>
+                            <input type="number" id="weight-input" step="0.1" placeholder="Enter weight">
+                        </div>
+                        <div class="form-group">
+                            <label for="exercise-input">Exercise (min)</label>
+                            <input type="number" id="exercise-input" placeholder="Minutes exercised">
+                        </div>
+                        <div class="form-group">
+                            <label for="water-input">Water (cups)</label>
+                            <input type="number" id="water-input" step="0.5" placeholder="Cups of water">
+                        </div>
+                        <div class="form-group">
+                            <label for="sleep-input">Sleep (hrs)</label>
+                            <input type="number" id="sleep-input" step="0.5" placeholder="Hours slept">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button id="save-btn" class="save-btn">
+                            <i class="fas fa-save"></i>
+                            <span>Save Changes</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
